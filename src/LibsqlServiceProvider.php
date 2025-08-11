@@ -87,7 +87,7 @@ class LibsqlServiceProvider extends PackageServiceProvider
                             options: $config
                         );
                     },
-                    database: $config["database"],
+                    database: $config["database"] ?? '',
                     config: $config,
                 );
             });
