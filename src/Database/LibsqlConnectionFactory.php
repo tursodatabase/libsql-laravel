@@ -16,6 +16,11 @@ class LibsqlConnectionFactory extends ConnectionFactory
 
     protected function createConnection($driver, $connection, $database, $prefix = '', array $config = [])
     {
+        // We only want to handle libsql drivers, all others shall be passed to the parent factory.
+        if ($driver !== 'libsql') {
+            return parent::createConnection($driver, $connection, $database, $prefix, $config);
+        }
+
         $port = isset($config['port']) ? ":{$config['port']}" : '';
         $config['url'] = "{$config['driver']}://{$config['host']}{$port}";
         $config['driver'] = 'libsql';
