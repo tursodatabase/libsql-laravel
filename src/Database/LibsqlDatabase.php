@@ -221,4 +221,23 @@ class LibsqlDatabase
         return true;
     }
 
+    /**
+     * Get a database connection attribute.
+     *
+     * This method provides PDO-compatible attribute access, enabling
+     * Laravel features like database queues to work correctly with LibSQL.
+     *
+     * @param int $attribute The PDO attribute constant
+     * @return mixed The attribute value or null if not supported
+     */
+    public function getAttribute(int $attribute): mixed
+    {
+        return match ($attribute) {
+            \PDO::ATTR_DRIVER_NAME => 'sqlite',
+            \PDO::ATTR_SERVER_VERSION => $this->version(),
+            \PDO::ATTR_CLIENT_VERSION => $this->version(),
+            default => null,
+        };
+    }
+
 }
